@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareerBridge | Job Board</title>
+<link rel="stylesheet" href="/style.css"><script src="/script.js" defer></script>
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="#"><span class="logo-icon">C</span><span>CareerBridge<small>Find your next opportunity</small></span></a>
+  <nav><a href="#jobs">Explore jobs</a><a href="#workspace">Workspace</a><button id="authButton" class="outline">Sign in</button></nav>
+</header>
+<main>
+<section class="hero">
+ <div><p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p><h1>Good work.<br><em>Great possibilities.</em></h1>
+ <p>Discover opportunities, connect with employers and keep your career moving forward.</p>
+ <a class="primary-link" href="#jobs">Explore open roles <b>↗</b></a></div>
+ <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-note"><span>CAREER MATCH</span><strong>Make your<br>next move.</strong><small>Opportunities are waiting.</small></div></div>
+</section>
+
+<section id="jobs" class="section">
+ <div class="section-title"><div><p class="eyebrow">OPPORTUNITIES</p><h2>Find a role that fits</h2></div><span id="jobCount" class="muted"></span></div>
+ <form id="searchForm" class="searchbar">
+  <input name="q" placeholder="Job title, skill or company">
+  <input name="location" placeholder="City or location">
+  <select name="job_type"><option value="">All job types</option><option>Full-time</option><option>Part-time</option><option>Internship</option><option>Contract</option><option>Remote</option></select>
+  <button>Search jobs</button>
+ </form>
+ <div id="jobsList" class="jobs-grid"></div>
+</section>
+
+<section id="workspace" class="section workspace">
+ <div class="section-title"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>Manage your career</h2></div><span id="currentUser" class="muted">Sign in to access your workspace</span></div>
+ <div class="workspace-grid">
+  <article class="panel">
+   <h3>Account</h3><p class="muted">Create a candidate or employer account to use the platform.</p>
+   <div class="button-row"><button id="registerButton">Create account</button><button id="loginButton" class="outline">Sign in</button><button id="logoutButton" class="outline hidden">Sign out</button></div>
+  </article>
+  <article class="panel candidate-only hidden">
+   <h3>Upload your resume</h3><p class="muted">PDF, DOC or DOCX · Maximum 5 MB</p>
+   <form id="resumeForm"><input type="file" name="resume" accept=".pdf,.doc,.docx" required><button>Upload resume</button></form>
+   <div id="resumeList" class="mini-list"></div>
+  </article>
+  <article class="panel employer-only hidden">
+   <h3>Post a job</h3>
+   <form id="jobForm" class="form-grid">
+    <input name="title" placeholder="Job title" required><input name="location" placeholder="Location" required>
+    <select name="job_type"><option>Full-time</option><option>Part-time</option><option>Internship</option><option>Contract</option><option>Remote</option></select>
+    <input name="salary_min" type="number" min="0" placeholder="Minimum salary (optional)">
+    <input name="salary_max" type="number" min="0" placeholder="Maximum salary (optional)">
+    <input name="skills" placeholder="Skills (comma separated)">
+    <textarea name="description" placeholder="Job description" required></textarea><button>Publish job</button>
+   </form>
+   <div id="employerJobs" class="mini-list"></div>
+  </article>
+  <article class="panel candidate-only hidden">
+   <h3>My applications</h3><div id="myApplications" class="mini-list"></div>
+  </article>
+  <article class="panel employer-only hidden">
+   <h3>Applications received</h3><div id="receivedApplications" class="mini-list"></div>
+  </article>
+  <article class="panel admin-only hidden">
+   <h3>Admin overview</h3><div id="adminStats" class="stats-grid"></div><div id="adminUsers" class="mini-list"></div>
+  </article>
+  <article class="panel">
+   <h3>Notifications <button id="readNotifications" class="text-button">Mark all read</button></h3>
+   <div id="notifications" class="mini-list"><p class="muted">Sign in to see notifications.</p></div>
+  </article>
+ </div>
+</section>
+<div id="toast" role="status" aria-live="polite"></div>
+</main>
+<footer>CareerBridge <span>Connecting talent with opportunity.</span></footer>
+
+<dialog id="authDialog">
+ <form method="dialog" class="dialog-close"><button class="close-button" aria-label="Close">×</button></form>
+ <p class="eyebrow">WELCOME TO CAREERBRIDGE</p><h2 id="dialogTitle">Sign in</h2>
+ <form id="authForm" class="form-grid">
+  <div id="nameField" class="hidden"><label>Full name</label><input name="name" placeholder="Your name"></div>
+  <label>Email<input name="email" type="email" placeholder="name@example.com" required></label>
+  <label>Password<input name="password" type="password" minlength="8" required></label>
+  <div id="roleField" class="hidden"><label>Account type<select name="role" id="roleSelect"><option value="candidate">Candidate</option><option value="employer">Employer</option></select></label></div>
+  <div id="companyField" class="hidden"><label>Company name<input name="company_name" placeholder="Company name"></label></div>
+  <div id="companyDescriptionField" class="hidden"><label>Company description<input name="company_description" placeholder="What does your company do?"></label></div>
+  <div id="websiteField" class="hidden"><label>Website<input name="website" placeholder="https://example.com"></label></div>
+  <button id="authSubmit">Sign in</button>
+ </form>
+ <p class="muted switch-auth" id="switchAuth">New here? <button class="text-button" id="switchAuthButton" type="button">Create account</button></p>
+</dialog>
+</body></html>
